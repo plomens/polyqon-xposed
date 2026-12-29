@@ -1,0 +1,8 @@
+com.polyqon.xposed:array/xposedscope=0x7f010000
+com.polyqon.xposed:color/ic_bg_bottom=0x7f020000
+com.polyqon.xposed:color/ic_bg_top=0x7f020001
+com.polyqon.xposed:color/ic_fg=0x7f020002
+com.polyqon.xposed:drawable/ic_launcher_background=0x7f030000
+com.polyqon.xposed:drawable/ic_launcher_foreground=0x7f030001
+com.polyqon.xposed:mipmap/ic_launcher=0x7f040000
+com.polyqon.xposed:mipmap/polyqon_fg=0x7f040001

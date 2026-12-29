@@ -1,0 +1,8 @@
+array xposedscope 0x7f010000
+color ic_bg_bottom 0x7f020000
+color ic_bg_top 0x7f020001
+color ic_fg 0x7f020002
+drawable ic_launcher_background 0x7f030000
+drawable ic_launcher_foreground 0x7f030001
+mipmap ic_launcher 0x7f040000
+mipmap polyqon_fg 0x7f040001

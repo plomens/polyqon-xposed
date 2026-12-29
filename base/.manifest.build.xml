@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SPDX-License-Identifier: GPL-3.0-or-later
+  Copyright 2026, Unbolt Inc.
+-->
+
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    android:versionCode="180"
+    android:versionName="0.9.80"
+    package="com.polyqon.xposed">
+
+    <uses-sdk
+        android:minSdkVersion="26"
+        android:targetSdkVersion="37"/>
+
+    <!-- Settings writes (tweaks, brightness) go through this process when the
+         app calls the channel: the platform checks this permission on the
+         provider's UID, not on SystemUI's. The user grants it in Settings
+         ("Modify system settings") or with the install helper. -->
+    <uses-permission android:name="android.permission.WRITE_SETTINGS"/>
+
+    <!-- Only builds signed with the same certificate as the PolyQon app may
+         read or write the module's config store. This replaces the previous
+         code-only check with a declaration the platform enforces first. -->
+    <permission
+        android:name="com.polyqon.xposed.permission.CONFIG"
+        android:protectionLevel="signature" />
+
+    <application
+        android:label="PolyQon Xposed"
+        android:description="@string/module_description"
+        android:icon="@mipmap/ic_launcher"
+        android:hasCode="true"
+        android:allowBackup="false">
+
+        <!--
+          libxposed service endpoint. Vector/LSPosed resolves the module's uid,
+          finds this provider at <package>.XposedService and pushes the
+          IXposedService binder into it. Without it the module app process never
+          receives the service and cannot write remote preferences.
+        -->
+        <provider
+            android:name="io.github.libxposed.service.XposedProvider"
+            android:authorities="com.polyqon.xposed.XposedService"
+            android:exported="true" />
+
+        <!--
+          ConfigProvider is the write end of the transport: the PolyQon app
+          pushes key=value strings here, this process writes them into the
+          framework's remote store. Exported because the app is another package,
+          and guarded by the signature-level CONFIG permission below.
+        -->
+        <provider
+            android:name=".ConfigProvider"
+            android:authorities="com.polyqon.xposed.prefs"
+            android:readPermission="com.polyqon.xposed.permission.CONFIG"
+            android:writePermission="com.polyqon.xposed.permission.CONFIG"
+            android:exported="true" />
+    </application>
+</manifest>

@@ -1,0 +1,54 @@
+PolyQon Xposed
+Copyright 2026, Unbolt Inc.
+SPDX-License-Identifier: GPL-3.0-or-later
+
+This program is free software: you can redistribute it and/or modify it under
+the terms of the GNU General Public License as published by the Free Software
+Foundation, either version 3 of the License, or (at your option) any later
+version. The full text is in LICENSE.
+
+Third-party components
+----------------------
+| Component                | What we use                                        | Licence            | Copyright holder            | In the APK |
+| libxposed API 102.0.0 (libs/api-102.0.0.jar, libs/service-102.0.0.jar, io.github.libxposed.*) | Module entry points and hook API | Apache-2.0 | libxposed contributors | No — compile time only |
+| Xposed API stubs (stubs/de/robv/android/xposed/*) | Declared against the public Xposed/libxposed surface | Apache-2.0 | libxposed / Xposed contributors | No — compile time only |
+| DexKit 2.0.2 (libs/dexkit-2.0.2-classes.jar, libs/arm64-v8a/libdexkit.so) | Structural target resolver (superclass and surviving-member matching) | LGPL-3.0 | LuckyPray | Yes, when built with WITH_DEXKIT=1 |
+| Kotlin standard library 1.5.0 (libs/kotlin-stdlib-1.5.0.jar) | DexKit's declared runtime dependency | Apache-2.0 | JetBrains s.r.o. | Yes, with DexKit |
+| FlatBuffers Java runtime 23.5.26 (libs/flatbuffers-java-23.5.26.jar) | DexKit's query protocol | Apache-2.0 | Google LLC | Yes, with DexKit |
+
+Notes on the component licences:
+
+- build.sh strips the framework API stubs and fails the build if any survives
+  in classes.dex, so no libxposed or Xposed class is packaged.
+- DexKit is used unmodified, byte for byte, from the published Maven Central
+  artefact (aar sha256 430140012bd24a5747dc419485aae01e7e00fa9d18b37343058c0f643e762715,
+  source https://github.com/LuckyPray/DexKit). Its POM states LGPL-3.0 and the
+  AAR carries no licence file of its own. LGPL-3.0 may be combined with this
+  GPL-3.0-or-later work under LGPLv3 section 3; this module is distributed
+  under GPL-3.0-or-later together with its full source, so the relinking
+  obligation is met by this tree.
+- WITH_DEXKIT=0 ships neither the DexKit classes nor its native library, and
+  the resolver falls back to its native-free tier.
+
+Build-time host tools, not redistributed
+----------------------------------------
+| Component                | What we use                                        | Licence            | Copyright holder            |
+| Android SDK build-tools  | aapt2, d8, zipalign, apksigner, dexdump            | Apache-2.0         | The Android Open Source Project |
+| JDK (javac)              | Compiles the module                                | GPLv2 with Classpath Exception | Eclipse Temurin / Adoptium build of OpenJDK |
+
+Hook target
+-----------
+The hook target is Samsung's SystemUI / One UI, which is proprietary and is not
+copied, decompiled or redistributed here. No Samsung code or resources are
+contained in this tree.
+
+PolyQon Xposed's own code is GPL-3.0-or-later. Component copyright and licence
+terms above apply to those components only.
+
+Trademarks
+----------
+"Unbolt", "Unbolt One", "Unbolt Home", "Unbolt Hub", "Unbolt Manager",
+"PolyQon", "RootForge" and "Orbit" are trademarks of Unbolt Inc. The GPL grants
+rights to the code only; it grants no trademark rights. Forks and derivative
+works must use their own name, logo and branding, and must not present
+themselves as official Unbolt releases. See BRAND-POLICY.md.

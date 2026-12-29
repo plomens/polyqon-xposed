@@ -1,0 +1,27 @@
+build*.out
+javac*.out
+d8.out
+sign.out
+classes/
+dex/
+*.apk
+*.idsig
+build/
+.gradle/
+local.properties
+.DS_Store
+*.orig
+*.rej
+*.bak
+*.tmp
+
+# Sanitization for public release: compiled artifacts belong in Releases.
+*.apk
+*.dex
+*.so
+*.exe
+*.qmg
+*.zip
+*.jar
+*.jks
+*.keystore

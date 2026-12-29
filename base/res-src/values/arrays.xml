@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <array name="xposedscope">
+        <item>com.android.systemui</item>
+        <!-- system_server: framework resource overrides, settings-level tweaks
+             and everything GenericTweaks handles. Without it those hooks are
+             skipped with "no SystemUI context". -->
+        <item>android</item>
+        <!-- The launcher process: LauncherTweaks talks to Unbolt Home through its
+             public PolyQonLauncherApi. Both the release and debug package ids. -->
+        <item>com.unbolt.home</item>
+        <item>com.unbolt.home.debug</item>
+    </array>
+</resources>

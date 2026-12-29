@@ -1,0 +1,31 @@
+# PolyQon module — compile-time jars (not shipped as class definitions; see build.sh)
+#
+# Each file is the `classes.jar` of the corresponding Maven Central AAR, byte for
+# byte. The AAR hashes are the published artifacts; re-download with:
+#   curl -O https://repo1.maven.org/maven2/io/github/libxposed/api/102.0.0/api-102.0.0.aar
+#   curl -O https://repo1.maven.org/maven2/io/github/libxposed/service/102.0.0/service-102.0.0.aar
+#   unzip -p api-102.0.0.aar classes.jar > api-102.0.0.jar
+#   unzip -p service-102.0.0.aar classes.jar > service-102.0.0.jar
+#
+# aar sha256 (api)     423484a6e1807e7a423c4b88fcd8176d104318259d91791877fed88fe91479d0
+# aar sha256 (service) a665e4af4638924047f5d5cb610553e15bc2c0ea2ce64a27afb6dee257ff014c
+#
+a515dd7a53cd7a47c05e101dff77d61acb3091a97b20a885b9ea3494412db985  api-102.0.0.jar
+b07bc86b9da1e9adc4fd967d5f27a37f1907e8234594a20e6928c78981f0f37f  service-102.0.0.jar
+
+# --- P3 structural resolver (DexKit tier) --------------------------------------
+# dexkit-2.0.2-classes.jar is the `classes.jar` of org.luckypray:dexkit:2.0.2:
+#   curl -O https://repo1.maven.org/maven2/org/luckypray/dexkit/2.0.2/dexkit-2.0.2.aar
+#   unzip -p dexkit-2.0.2.aar classes.jar > dexkit-2.0.2-classes.jar
+#   unzip -p dexkit-2.0.2.aar jni/arm64-v8a/libdexkit.so > arm64-v8a/libdexkit.so
+# kotlin-stdlib and flatbuffers are DexKit's declared runtime dependencies (its
+# POM): DexKit is Kotlin and its schema layer is flatbuffers.
+#
+# aar sha256 (dexkit) 430140012bd24a5747dc419485aae01e7e00fa9d18b37343058c0f643e762715
+4859c22a77141124bf84d589320a7678531955f9cf8d73928fabc9be9c8567c7  dexkit-2.0.2-classes.jar
+52283996fe4067cd7330288b96ae67ecd463614dc741172c54d9d349ab6a9cd7  kotlin-stdlib-1.5.0.jar
+8d10cac2ea9878896077ba437d76fdb1b9a07f55a863c560bb8a024b04103f8b  flatbuffers-java-23.5.26.jar
+31cd71a76e46ee2d9af03f3e3025dd5adec728302731e04762ed2beaf1dca3ad  arm64-v8a/libdexkit.so
+# libxposed-service-runtime.dex: 30 io.github.libxposed.service classes, baksmali/smali
+# from the framework dex on the phone (/data/adb/modules/zygisk_vector/framework/vector.dex, sha256 b815a7259974e13a...)
+78daa34f67428d62c287cc05b12db96e025871c0e810c27b865f285ac816cb9b  libxposed-service-runtime.dex
